@@ -57,7 +57,7 @@ jobs:
 
       - name: Terraform Plan
         env:
-          TF_VAR_admin_password: ${{ secrets.AZURE_VM_ADMIN_PASSWORD }}
+          TF_VAR_admin_password: ${{ secrets.ADMIN_PASSWORD }}
         run: terraform plan -input=false -var-file=ci.tfvars -out=tfplan
 
       - name: Terraform Apply
