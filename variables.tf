@@ -33,3 +33,38 @@ variable "tags" {
   description = "Resource tags"
   type        = map(string)
 }
+
+variable "vm_name" {
+  description = "Windows virtual machine name"
+  type        = string
+  default     = "vm-windows-dev"
+}
+
+variable "vm_size" {
+  description = "Azure virtual machine size"
+  type        = string
+  default     = "Standard_D2ads_v7"
+}
+
+variable "admin_username" {
+  description = "Administrator username for the Windows virtual machine"
+  type        = string
+  default     = "azureadmin"
+}
+
+variable "admin_password" {
+  description = "Administrator password for the Windows virtual machine"
+  type        = string
+  sensitive   = true
+
+  validation {
+    condition     = length(var.admin_password) >= 12
+    error_message = "The administrator password must be at least 12 characters long."
+  }
+}
+
+variable "allowed_rdp_cidrs" {
+  description = "IPv4 CIDR ranges allowed to connect to RDP port 3389"
+  type        = list(string)
+  default     = []
+}

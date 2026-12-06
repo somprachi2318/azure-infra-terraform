@@ -29,3 +29,13 @@ output "subnet_id" {
   description = "Subnet resource ID"
   value       = module.subnet.subnet_id
 }
+
+output "vm_id" {
+  description = "Virtual machine resource ID"
+  value       = module.vm.vm_id
+}
+
+output "vm_public_ip" {
+  description = "Public IP address of the virtual machine"
+  value       = module.public_ip.public_ip_address
+}
