@@ -23,6 +23,12 @@ variable "vm_size" {
   type        = string
 }
 
+variable "zone" {
+  description = "Availability zone for the virtual machine"
+  type        = string
+  default     = null
+}
+
 variable "admin_username" {
   description = "Windows administrator username"
   type        = string

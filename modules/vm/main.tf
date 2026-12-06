@@ -3,6 +3,7 @@ resource "azurerm_windows_virtual_machine" "vm" {
   location              = var.location
   resource_group_name   = var.resource_group_name
   size                  = var.vm_size
+  zone                  = var.zone
   admin_username        = var.admin_username
   admin_password        = var.admin_password
   network_interface_ids = [var.network_interface_id]

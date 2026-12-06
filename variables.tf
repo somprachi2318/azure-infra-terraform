@@ -43,7 +43,13 @@ variable "vm_name" {
 variable "vm_size" {
   description = "Azure virtual machine size"
   type        = string
-  default     = "Standard_D2ads_v7"
+  default     = "Standard_D2s_v6"
+}
+
+variable "vm_zone" {
+  description = "Availability zone for the virtual machine"
+  type        = string
+  default     = null
 }
 
 variable "admin_username" {

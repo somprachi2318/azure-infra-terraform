@@ -66,6 +66,7 @@ module "vm" {
   resource_group_name  = module.resource_group.resource_group_name
   network_interface_id = module.nic.nic_id
   vm_size              = var.vm_size
+  zone                 = var.vm_zone
   admin_username       = var.admin_username
   admin_password       = var.admin_password
   tags                 = var.tags
