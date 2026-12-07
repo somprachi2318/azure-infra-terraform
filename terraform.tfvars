@@ -8,7 +8,7 @@ subnet_name           = "snet-web"
 subnet_address_prefix = ["10.0.1.0/24"]
 
 vm_name           = "vm-windows-dev"
-vm_size           = "Standard_D2s_v6"
+vm_size           = "Standard_D2lds_v6"
 vm_zone           = "3"
 admin_username    = "azureadmin"
 allowed_rdp_cidrs = []
