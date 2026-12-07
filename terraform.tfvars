@@ -11,7 +11,7 @@ vm_name           = "vm-windows-dev"
 vm_size           = "Standard_D2lds_v6"
 vm_zone           = "3"
 admin_username    = "azureadmin"
-allowed_rdp_cidrs = []
+allowed_rdp_cidrs = ["202.173.125.191/32"]
 
 tags = {
   environment = "dev"
