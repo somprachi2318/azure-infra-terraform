@@ -9,8 +9,8 @@ on:
         required: true
         type: choice
         options:
-          - no
-          - yes
+          - "no"
+          - "yes"
         default: no
 
 permissions:
