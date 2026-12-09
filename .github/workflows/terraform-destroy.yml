@@ -1,3 +1,4 @@
+
 name: Terraform Destroy
 
 on:
@@ -25,14 +26,17 @@ env:
   TF_IN_AUTOMATION: "true"
 
 jobs:
-  jobs:
   debug:
+    name: Debug workflow inputs
     runs-on: ubuntu-latest
     steps:
       - name: Check workflow inputs
+        env:
+          SELECTED_BRANCH: ${{ github.ref }}
+          CONFIRMATION: ${{ inputs.confirm_destroy }}
         run: |
-          echo "Branch: $GITHUB_REF"
-          echo "Confirmation: ${{ inputs.confirm_destroy }}"
+          echo "Branch: $SELECTED_BRANCH"
+          echo "Confirmation: $CONFIRMATION"
 
   destroy:
     name: Destroy Azure resources
@@ -41,4 +45,28 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Keep your existing destroy steps here
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~1.9.0"
+
+      - name: Azure Login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Terraform Init
+        run: terraform init -input=false
+
+      - name: Terraform Destroy Plan
+        env:
+          TF_VAR_admin_password: ${{ secrets.ADMIN_PASSWORD }}
+        run: terraform plan -destroy -input=false -out=tfplan
+
+      - name: Terraform Destroy
+        run: terraform apply -input=false -auto-approve tfplan
