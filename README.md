@@ -216,6 +216,11 @@ Grant its Azure identity **Storage Blob Data Contributor** on the state
 container, in addition to the permissions required to manage the deployed
 infrastructure.
 
+To destroy the resources managed by this state, open **Actions** in GitHub,
+select **Terraform Destroy**, and run it from `main` with confirmation set to
+`yes`. The workflow creates and applies a destroy plan. This does not delete
+the separate storage account or container holding the Terraform state.
+
 Workflow behavior:
 
 - Pull requests to `main` run format, initialization, validation, and plan.
